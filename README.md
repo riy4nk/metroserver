@@ -1,7 +1,8 @@
-# Metroserver
+# rym-usix Metroserver
 
-A Rust WebSocket server for Metrolist's "Listen Together" feature. Clients exchange
-protobuf messages with gzip compression.
+Independent deployment fork of the Rust WebSocket backend used by Metrolist's and rym-usix's Listen Together feature. Clients exchange protobuf messages with gzip compression.
+
+This repository is derived from [MetrolistGroup/metroserver](https://github.com/MetrolistGroup/metroserver). Original contributors, source notices, and the upstream GPL-3.0 license are retained; this fork does not claim ownership of the original implementation.
 
 ## Quickstart
 
@@ -12,7 +13,7 @@ with `sudo apt-get install protobuf-compiler`.
 Cargo generates protobuf bindings from the `metroproto` submodule during the build.
 
 ```bash
-git clone --recurse-submodules https://github.com/MetrolistGroup/metroserver
+git clone --recurse-submodules https://github.com/riy4nk/metroserver
 cd metroserver
 
 # Build the server
@@ -186,3 +187,10 @@ services:
 volumes:
   user-agent-data:
 ```
+
+
+## Upstream and license
+
+- Upstream source: https://github.com/MetrolistGroup/metroserver
+- Protocol schema submodule: https://github.com/metrolistgroup/metroproto
+- License: GNU GPL-3.0; see [LICENSE](LICENSE).
