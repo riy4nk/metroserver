@@ -114,16 +114,16 @@ they reconnect within the 15-minute grace period.
 ## Docker
 
 The Docker build compiles a release binary with musl and runs it as the
-`metrolist` user, UID and GID 1000. Mount `/app/data` to keep the database across
+`rymusix` user, UID and GID 1000. Mount `/app/data` to keep the database across
 container replacements.
 
 ```bash
 # Clone the repository
-git clone --recurse-submodules https://github.com/MetrolistGroup/metroserver
+git clone --recurse-submodules https://github.com/riy4nk/metroserver.git
 cd metroserver
 
 # Build locally
-docker build -t metroserver:latest .
+docker build -t rym-usix/metroserver:local .
 
 # Run on port 8080
 docker run -d \
@@ -131,7 +131,7 @@ docker run -d \
   -e PORT=8080 \
   -v metroserver-data:/app/data \
   --name metroserver \
-  metroserver:latest
+  rym-usix/metroserver:local
 
 # Run on custom port with a User-Agent policy
 docker run -d \
@@ -143,7 +143,7 @@ docker run -d \
   -v "$PWD/ua_policy.example.json:/config/ua_policy.json:ro" \
   -v metroserver-data:/app/data \
   --name metroserver \
-  metroserver:latest
+  rym-usix/metroserver:local
 ```
 
 ## Docker Compose
@@ -155,7 +155,7 @@ service if you want to enable `/uas`.
 ---
 services:
   metroserver:
-    image: ghcr.io/metrolistgroup/metroserver:latest
+    image: ghcr.io/metrolistgroup/rym-usix/metroserver:local
     ports:
       - "8080:8080"
     environment:
