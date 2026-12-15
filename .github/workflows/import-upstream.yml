@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           git clone --recurse-submodules --depth 1 --branch master https://github.com/MetrolistGroup/metroserver.git /tmp/upstream
           SUBMODULE_SHA="$(git -C /tmp/upstream/metroproto rev-parse HEAD)"
-          rsync -a --delete --exclude='.git' --exclude='.github/workflows/import-upstream.yml' --exclude='metroproto' /tmp/upstream/ ./
+          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='metroproto' /tmp/upstream/ ./
           git config user.name "Riyank Azis"
           git config user.email "aryaagusti30@gmail.com"
           git submodule add -f https://github.com/metrolistgroup/metroproto.git metroproto
