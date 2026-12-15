@@ -1,8 +1,6 @@
 name: Import upstream metroserver
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
