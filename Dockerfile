@@ -11,18 +11,22 @@ RUN cargo build --release --locked
 
 FROM alpine:3.24
 
+LABEL org.opencontainers.image.title="rym-usix Metroserver" \
+      org.opencontainers.image.source="https://github.com/riy4nk/metroserver" \
+      org.opencontainers.image.licenses="GPL-3.0"
+
 RUN apk add --no-cache ca-certificates
 
-RUN addgroup -g 1000 metrolist && \
-    adduser -D -u 1000 -G metrolist metrolist
+RUN addgroup -g 1000 rymusix && \
+    adduser -D -u 1000 -G rymusix rymusix
 
 WORKDIR /app
 
 COPY --from=builder /build/target/release/metroserver ./metroserver
 
-RUN mkdir /app/data && chown metrolist:metrolist /app/data
+RUN mkdir /app/data && chown rymusix:rymusix /app/data
 
-USER metrolist
+USER rymusix
 
 ENV DATABASE_FILE=/app/data/metroserver.db
 VOLUME /app/data
