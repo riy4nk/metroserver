@@ -155,7 +155,7 @@ service if you want to enable `/uas`.
 ---
 services:
   metroserver:
-    image: ghcr.io/metrolistgroup/rym-usix/metroserver:local
+    image: ghcr.io/riy4nk/metroserver:latest
     ports:
       - "8080:8080"
     environment:
@@ -188,6 +188,31 @@ volumes:
   user-agent-data:
 ```
 
+
+## Self-hosted deployment
+
+The repository includes a root-level `docker-compose.yml`. After the GitHub Actions
+workflow publishes the image to GHCR, deploy it on a Linux host with Docker Engine
+and the Compose plugin:
+
+```bash
+docker login ghcr.io
+docker compose pull
+docker compose up -d
+docker compose ps
+docker compose logs -f metroserver
+```
+
+The service listens on container port `8080`. Set `METROSERVER_PORT` in the
+shell or a Compose `.env` file to change the host-side port. Persistent database
+data is stored in the `metroserver-data` named volume. Put a TLS reverse proxy
+or Cloudflare Tunnel in front of the service for a public `wss://` endpoint;
+do not expose an unencrypted WebSocket endpoint as the production client URL.
+
+The publish workflow builds both `linux/amd64` and `linux/arm64` images and
+publishes `ghcr.io/riy4nk/metroserver:latest` on pushes to `main`. The first
+publish may require setting the GHCR package visibility to Public if the server
+must pull the image without authenticating.
 
 ## Upstream and license
 
