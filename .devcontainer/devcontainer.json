@@ -1,0 +1,33 @@
+{
+  "name": "Metroserver (Rust)",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "1.100.0",
+      "profile": "minimal",
+      "components": "rustfmt,clippy"
+    }
+  },
+  "updateContentCommand": "git submodule update --init --recursive",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends protobuf-compiler && rustc --version && cargo --version && protoc --version",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Metroserver HTTP / WebSocket",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer"
+      ]
+    },
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    }
+  }
+}
